@@ -1,0 +1,12 @@
+--INSERT INTO patient (name, birth_date, email, gender, blood_group)
+--VALUES
+--('Amit Sharma', '1990-03-12', 'amit.sharma@example.com', 'Male', 'A_POSITIVE'),
+--('Priya Verma', '1995-07-21', 'priya.verma@example.com', 'Female', 'B_POSITIVE'),
+--('Rahul Mehta', '1988-11-05', 'rahul.mehta@example.com', 'Male', 'O_POSITIVE'),
+--('Sneha Singh', '1993-09-14', 'sneha.singh@example.com', 'Female', 'AB_POSITIVE'),
+--('Vikram Joshi', '1985-02-27', 'vikram.joshi@example.com', 'Male', 'B_NEGATIVE'),
+--('Neha Kapoor', '1998-12-19', 'neha.kapoor@example.com', 'Female', 'O_NEGATIVE'),
+--('Rohit Nair', '1991-06-09', 'rohit.nair@example.com', 'Male', 'A_NEGATIVE'),
+--('Pooja Iyer', '1997-01-25', 'pooja.iyer@example.com', 'Female', 'AB_NEGATIVE'),
+--('Ankit Sinha', '1989-08-30', 'ankit.sinha@example.com', 'Male', 'B_POSITIVE'),
+--('Divya Patel', '1996-04-17', 'divya.patel@example.com', 'Female', 'O_POSITIVE');
