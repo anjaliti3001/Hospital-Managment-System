@@ -3,7 +3,7 @@ package com.example.hospitalManagment.controller;
 import com.example.hospitalManagment.dto.LoginRequestDto;
 import com.example.hospitalManagment.dto.LoginResponseDto;
 import com.example.hospitalManagment.dto.SignUpRequestDto;
-import com.example.hospitalManagment.dto.SignupResponseDto;
+import com.example.hospitalManagment.dto.SignInResponseDto;
 import com.example.hospitalManagment.security.AuthService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,7 +26,7 @@ public class AuthController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<SignupResponseDto> signup(@RequestBody SignUpRequestDto signupRequestDto) {
+    public ResponseEntity<SignInResponseDto> signup(@RequestBody SignUpRequestDto signupRequestDto) {
         return ResponseEntity.ok(authService.signup(signupRequestDto));
     }
 }

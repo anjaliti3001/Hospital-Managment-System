@@ -10,7 +10,6 @@ import com.example.hospitalManagment.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,22 +21,21 @@ import java.util.stream.Collectors;
 public class DoctorService {
 
     private final DoctorRepository doctorRepository;
-    private final ModelMapper modelMapper;
     private final UserRepository userRepository;
 
     public List<DoctorResponseDto> getAllDoctors() {
         return doctorRepository.findAll()
                 .stream()
-                .map(doctor -> modelMapper.map(doctor, DoctorResponseDto.class))
+                .map(this::convertToDto)
                 .collect(Collectors.toList());
     }
 
-
     @Transactional
     public DoctorResponseDto onBoardNewDoctor(OnboardDoctorRequestDto onBoardDoctorRequestDto) {
-        User user = userRepository.findById(onBoardDoctorRequestDto.getUserId()).orElseThrow();
+        User user = userRepository.findById(onBoardDoctorRequestDto.getUserId())
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
-        if(doctorRepository.existsById(onBoardDoctorRequestDto.getUserId())) {
+        if (doctorRepository.existsById(onBoardDoctorRequestDto.getUserId())) {
             throw new IllegalArgumentException("Already a doctor");
         }
 
@@ -49,6 +47,22 @@ public class DoctorService {
 
         user.getRoles().add(RoleType.DOCTOR);
 
-        return modelMapper.map(doctorRepository.save(doctor), DoctorResponseDto.class);
+        Doctor saved = doctorRepository.save(doctor);
+        return convertToDto(saved);
+    }
+
+    // ------------------------------------
+    // Manual DTO Mapping (instead of ModelMapper)
+    // ------------------------------------
+    private DoctorResponseDto convertToDto(Doctor doctor) {
+        DoctorResponseDto dto = new DoctorResponseDto();
+
+        dto.setId(doctor.getId());
+        dto.setName(doctor.getName());
+        dto.setSpecialization(doctor.getSpecialization());
+
+
+
+        return dto;
     }
 }

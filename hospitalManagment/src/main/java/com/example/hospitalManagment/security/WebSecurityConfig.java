@@ -12,10 +12,6 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 
-import static com.example.hospitalManagment.entity.type.RoleType.ADMIN;
-import static com.example.hospitalManagment.entity.type.RoleType.DOCTOR;
-
-
 @Configuration
 @RequiredArgsConstructor
 @Slf4j
@@ -23,38 +19,39 @@ import static com.example.hospitalManagment.entity.type.RoleType.DOCTOR;
 public class WebSecurityConfig {
 
     private final JwtAuthFilter jwtAuthFilter;
-    private final OAuth2SuccessHandler oAuth2SuccessHandler;
     private final HandlerExceptionResolver handlerExceptionResolver;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
+
         httpSecurity
-                .csrf(csrfConfig -> csrfConfig.disable())
-                .sessionManagement(sessionConfig ->
-                        sessionConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .csrf(csrf -> csrf.disable())
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/public/**", "/auth/**").permitAll()
+
+                        // Admin DELETE
                         .requestMatchers(HttpMethod.DELETE, "/admin/**")
-                        .hasAnyAuthority()
-                        .requestMatchers("/admin/**").hasRole(ADMIN.name())
-                        .requestMatchers("/doctors/**").hasAnyRole(DOCTOR.name(), ADMIN.name())
+                        .hasAuthority("ADMIN")
+
+                        // Admin access
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+
+                        // Doctor + Admin access
+                        .requestMatchers("/doctors/**").hasAnyRole("DOCTOR", "ADMIN")
+
+                        // All other endpoints require authentication
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
-                .oauth2Login(oAuth2 -> oAuth2
-                        .failureHandler((request, response, exception) -> {
-                            log.error("OAuth2 error: {}", exception.getMessage());
-                            handlerExceptionResolver.resolveException(request, response, null, exception);
-                        })
-                        .successHandler(oAuth2SuccessHandler)
-                )
-                .exceptionHandling(exceptionHandlingConfigurer ->
-                        exceptionHandlingConfigurer.accessDeniedHandler((request, response, accessDeniedException) -> {
-                            handlerExceptionResolver.resolveException(request, response, null, accessDeniedException);
-                        }));
+                .exceptionHandling(ex ->
+                        ex.accessDeniedHandler((request, response, exception) ->
+                                handlerExceptionResolver.resolveException(request, response, null, exception)
+                        )
+                );
 
-//                .formLogin();
         return httpSecurity.build();
     }
-
 }

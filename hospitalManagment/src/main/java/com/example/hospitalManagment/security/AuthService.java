@@ -3,9 +3,11 @@ package com.example.hospitalManagment.security;
 import com.example.hospitalManagment.dto.LoginRequestDto;
 import com.example.hospitalManagment.dto.LoginResponseDto;
 import com.example.hospitalManagment.dto.SignUpRequestDto;
+import com.example.hospitalManagment.dto.SignInResponseDto;
 import com.example.hospitalManagment.entity.Patient;
 import com.example.hospitalManagment.entity.User;
 import com.example.hospitalManagment.entity.type.AuthProviderType;
+import com.example.hospitalManagment.entity.type.RoleType;
 import com.example.hospitalManagment.repository.PatientRepository;
 import com.example.hospitalManagment.repository.UserRepository;
 import jakarta.transaction.Transactional;
@@ -73,9 +75,9 @@ public class AuthService {
     }
 
     // login controller
-    public SignupResponseDto signup(SignUpRequestDto signupRequestDto) {
+    public SignInResponseDto signup(SignUpRequestDto signupRequestDto) {
         User user = signUpInternal(signupRequestDto, AuthProviderType.EMAIL, null);
-        return new SignupResponseDto(user.getId(), user.getUsername());
+        return new SignInResponseDto(user.getId(), user.getUsername());
     }
 
     @Transactional

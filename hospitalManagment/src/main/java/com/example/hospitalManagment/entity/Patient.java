@@ -2,9 +2,7 @@ package com.example.hospitalManagment.entity;
 
 import com.example.hospitalManagment.entity.type.BloodGroupType;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.ToString;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
@@ -24,6 +22,8 @@ import java.util.List;
         }
 )
 @AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class Patient {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -38,6 +38,10 @@ public class Patient {
     private  String email;
 
     private  String gender;
+
+    @OneToOne
+    @MapsId
+    private User user;
 
     @Enumerated(EnumType.STRING)
     private BloodGroupType bloodGroup;
